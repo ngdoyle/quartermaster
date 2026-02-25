@@ -4,8 +4,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Search, Plus, Filter, MoreHorizontal } from "lucide-react";
+import { Search, Plus, Filter, MoreHorizontal, Upload } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ImportInventoryModal } from "@/components/import-inventory-modal";
 
 const mockInventory = [
   { id: 1, category: "Firearms", subcategory: "Handgun", item: "Glock 17 Gen 5", serial: "GLK9921", status: "Issued", location: "Ofc. Miller", condition: "Good" },
@@ -27,10 +28,18 @@ export default function Inventory() {
           <h2 className="text-2xl font-bold tracking-tight">Inventory Management</h2>
           <p className="text-muted-foreground text-sm">Manage equipment, uniforms, and gear across all storage locations.</p>
         </div>
-        <Button data-testid="button-add-item">
-          <Plus className="w-4 h-4 mr-2" />
-          Add Item
-        </Button>
+        <div className="flex gap-2">
+          <ImportInventoryModal>
+            <Button variant="outline" data-testid="button-import-inventory">
+              <Upload className="w-4 h-4 mr-2" />
+              Import
+            </Button>
+          </ImportInventoryModal>
+          <Button data-testid="button-add-item">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Item
+          </Button>
+        </div>
       </div>
 
       <Card>
