@@ -3,7 +3,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Search, UserPlus, MoreHorizontal } from "lucide-react";
+import { Search, UserPlus, MoreHorizontal, Upload } from "lucide-react";
+import { ImportPersonnelModal } from "@/components/import-personnel-modal";
 
 const mockPeople = [
   { id: 1, name: "Miller, James", badge: "142", role: "Sworn", unit: "Patrol", status: "Active", itemsCount: 14 },
@@ -22,10 +23,18 @@ export default function People() {
           <h2 className="text-2xl font-bold tracking-tight">Personnel Directory</h2>
           <p className="text-muted-foreground text-sm">Manage officers and employees and view their assigned equipment.</p>
         </div>
-        <Button data-testid="button-add-person">
-          <UserPlus className="w-4 h-4 mr-2" />
-          Add Personnel
-        </Button>
+        <div className="flex gap-2">
+          <ImportPersonnelModal>
+            <Button variant="outline" data-testid="button-import-personnel">
+              <Upload className="w-4 h-4 mr-2" />
+              Import
+            </Button>
+          </ImportPersonnelModal>
+          <Button data-testid="button-add-person">
+            <UserPlus className="w-4 h-4 mr-2" />
+            Add Personnel
+          </Button>
+        </div>
       </div>
 
       <Card>
