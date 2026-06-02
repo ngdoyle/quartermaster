@@ -9,6 +9,7 @@ import { toast } from "sonner";
 export function AddInventoryModal({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<string>("");
+  const [subcategory, setSubcategory] = useState<string>("");
 
   const handleSave = () => {
     toast.success("Inventory item added successfully", {
@@ -51,7 +52,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="subcategory">Subcategory <span className="text-destructive">*</span></Label>
-              <Select>
+              <Select onValueChange={setSubcategory}>
                 <SelectTrigger id="subcategory" disabled={!category}>
                   <SelectValue placeholder="Select subcategory" />
                 </SelectTrigger>
@@ -119,27 +120,117 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="serial">Serial Number</Label>
-              <Input id="serial" placeholder="Leave blank if none" />
+          {category === "firearms" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="make">Make</Label>
+                  <Input id="make" placeholder="e.g. Glock" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="model">Model</Label>
+                  <Input id="model" placeholder="e.g. 17 Gen 5" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="caliber">Caliber</Label>
+                  <Input id="caliber" placeholder="e.g. 9mm" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="serial">Serial Number <span className="text-destructive">*</span></Label>
+                  <Input id="serial" placeholder="Enter exact serial" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="last_inspection">Last Inspection Date</Label>
+                <Input id="last_inspection" type="date" />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="size">Size</Label>
-              <Input id="size" placeholder="e.g. L, XL, 34, 10.5" />
-            </div>
-          </div>
+          )}
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="mfg_date">Manufacture Date</Label>
-              <Input id="mfg_date" type="date" />
+          {category === "uniforms" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="brand">Brand</Label>
+                  <Input id="brand" placeholder="e.g. 5.11, Blauer" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="color">Color</Label>
+                  <Input id="color" placeholder="e.g. Navy, Black" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="size">Size</Label>
+                  <Input id="size" placeholder="e.g. L, 34R" />
+                </div>
+                <div className="space-y-2">
+                  {subcategory === "accessories" ? (
+                    <>
+                      <Label htmlFor="clothing_type">Accessory Type</Label>
+                      <Select>
+                        <SelectTrigger id="clothing_type">
+                          <SelectValue placeholder="Select type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="badge_chest">Badge Chest</SelectItem>
+                          <SelectItem value="badge_wallet">Badge Wallet</SelectItem>
+                          <SelectItem value="badge_velcro">Badge Velcro</SelectItem>
+                          <SelectItem value="ball_cap">UFPD Ball Cap</SelectItem>
+                          <SelectItem value="winter_cap">Winter Cap</SelectItem>
+                          <SelectItem value="necktie">Necktie</SelectItem>
+                          <SelectItem value="collar_brass">Collar Brass</SelectItem>
+                          <SelectItem value="name_plate_metal">Name Plate Metal</SelectItem>
+                          <SelectItem value="name_plate_velcro">Name Plate Velcro</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </>
+                  ) : (
+                    <>
+                      <Label htmlFor="clothing_type">Clothing Type</Label>
+                      <Select>
+                        <SelectTrigger id="clothing_type">
+                          <SelectValue placeholder="Select type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="sweater">Job Sweater/Jacket</SelectItem>
+                          <SelectItem value="raincoat">Raincoat</SelectItem>
+                          {subcategory === "sworn" && (
+                            <>
+                              <SelectItem value="class_a_ls">Class A Shirt LS</SelectItem>
+                              <SelectItem value="class_a_pants">Class A Pants</SelectItem>
+                            </>
+                          )}
+                          <SelectItem value="duty_ss">Duty Shirt SS</SelectItem>
+                          <SelectItem value="duty_ls">Duty Shirt LS</SelectItem>
+                          <SelectItem value="duty_pants">Duty Pants</SelectItem>
+                          {subcategory === "sworn" && (
+                            <>
+                              <SelectItem value="duty_shorts">Duty Shorts</SelectItem>
+                              <SelectItem value="training_ss">Training Shirt SS</SelectItem>
+                              <SelectItem value="training_ls">Training Shirt LS</SelectItem>
+                              <SelectItem value="honor_guard_ls">Honor Guard Shirt LS</SelectItem>
+                            </>
+                          )}
+                        </SelectContent>
+                      </Select>
+                    </>
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="exp_date">Expiration Date</Label>
-              <Input id="exp_date" type="date" />
-            </div>
-          </div>
+          )}
+
+          {category !== "firearms" && category !== "uniforms" && (
+             <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="serial">Serial Number (if applicable)</Label>
+                <Input id="serial" placeholder="Leave blank if none" />
+              </div>
+             </div>
+          )}
         </div>
 
         <DialogFooter>
