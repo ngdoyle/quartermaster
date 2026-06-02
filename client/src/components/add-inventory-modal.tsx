@@ -71,7 +71,10 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
                     <>
                       <SelectItem value="handgun">Handgun</SelectItem>
                       <SelectItem value="rifle">Rifle</SelectItem>
-                      <SelectItem value="shotgun">Shotgun</SelectItem>
+                      <SelectItem value="shotgun_ll">Shotgun (Less Lethal)</SelectItem>
+                      <SelectItem value="40mm_ll">40mm Grenade Launcher (Less Lethal)</SelectItem>
+                      <SelectItem value="simunitions">Simunitions</SelectItem>
+                      <SelectItem value="sniper_rifle">Sniper Rifle</SelectItem>
                     </>
                   ) : (
                     <SelectItem value="general">General / Default</SelectItem>
