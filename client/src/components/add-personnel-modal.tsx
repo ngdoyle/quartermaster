@@ -54,12 +54,12 @@ export function AddPersonnelModal({ children }: { children: React.ReactNode }) {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="sworn">Sworn</SelectItem>
-                  <SelectItem value="non_sworn">Non-Sworn</SelectItem>
-                  <SelectItem value="cid">CID</SelectItem>
-                  <SelectItem value="bike">Bike Unit</SelectItem>
-                  <SelectItem value="rifle">Rifle Team</SelectItem>
-                  <SelectItem value="honor_guard">Honor Guard</SelectItem>
+                  <SelectItem value="non_sworn_support">Non-Sworn Support Staff</SelectItem>
                   <SelectItem value="pco">PCO</SelectItem>
+                  <SelectItem value="fst">FST</SelectItem>
+                  <SelectItem value="pst">PST</SelectItem>
+                  <SelectItem value="ntbs">NTBS</SelectItem>
+                  <SelectItem value="clinician">Co-Responder Clinician</SelectItem>
                 </SelectContent>
               </Select>
             </div>
