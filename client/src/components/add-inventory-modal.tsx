@@ -50,7 +50,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="subcategory">Subcategory</Label>
+              <Label htmlFor="subcategory">Subcategory <span className="text-destructive">*</span></Label>
               <Select>
                 <SelectTrigger id="subcategory" disabled={!category}>
                   <SelectValue placeholder="Select subcategory" />
