@@ -130,6 +130,7 @@ export function ImportPersonnelModal({ children }: { children: React.ReactNode }
                   { fileCol: "Full Name", required: true, defaultMap: "name" },
                   { fileCol: "Badge Number", required: true, defaultMap: "badge" },
                   { fileCol: "Assignment", required: false, defaultMap: "unit" },
+                  { fileCol: "Rank", required: true, defaultMap: "rank" },
                   { fileCol: "Classification", required: false, defaultMap: "role" },
                   { fileCol: "Phone", required: false, defaultMap: "ignore" },
                 ].map((mapping, i) => (
@@ -148,6 +149,7 @@ export function ImportPersonnelModal({ children }: { children: React.ReactNode }
                           <SelectItem value="ignore">-- Skip this column --</SelectItem>
                           <SelectItem value="name">Full Name {mapping.required && '*'}</SelectItem>
                           <SelectItem value="badge">Badge / ID Number {mapping.required && '*'}</SelectItem>
+                          <SelectItem value="rank">Rank {mapping.required && '*'}</SelectItem>
                           <SelectItem value="role">Role Type</SelectItem>
                           <SelectItem value="unit">Specialty Unit</SelectItem>
                           <SelectItem value="status">Status</SelectItem>
