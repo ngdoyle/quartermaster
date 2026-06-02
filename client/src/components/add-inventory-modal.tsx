@@ -44,9 +44,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
                   <SelectItem value="uniforms">Uniforms</SelectItem>
                   <SelectItem value="duty_gear">Duty Gear</SelectItem>
                   <SelectItem value="less_lethal">Less-Lethal</SelectItem>
-                  <SelectItem value="oc_spray">OC Spray</SelectItem>
                   <SelectItem value="ballistic_vests">Ballistic Vests</SelectItem>
-                  <SelectItem value="specialty">Specialty Unit Gear</SelectItem>
                 </SelectContent>
               </Select>
             </div>
