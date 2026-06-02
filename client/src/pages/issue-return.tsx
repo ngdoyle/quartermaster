@@ -44,9 +44,7 @@ export default function IssueReturn() {
                       <SelectValue placeholder="Search personnel..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="142">Miller, James (Badge 142)</SelectItem>
-                      <SelectItem value="88">Davis, Sarah (Badge 88)</SelectItem>
-                      <SelectItem value="201">Smith, Robert (Badge 201)</SelectItem>
+                      <SelectItem value="empty" disabled>No personnel available</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -100,8 +98,7 @@ export default function IssueReturn() {
                       <SelectValue placeholder="Search personnel..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="142">Miller, James (Badge 142)</SelectItem>
-                      <SelectItem value="88">Davis, Sarah (Badge 88)</SelectItem>
+                      <SelectItem value="empty" disabled>No personnel available</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

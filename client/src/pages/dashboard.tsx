@@ -10,7 +10,7 @@ export default function Dashboard() {
           <CardContent className="p-6 flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground mb-1">Total Inventory</p>
-              <h3 className="text-3xl font-bold" data-testid="text-total-inventory">4,289</h3>
+              <h3 className="text-3xl font-bold" data-testid="text-total-inventory">0</h3>
             </div>
             <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
               <Package className="w-6 h-6 text-primary" />
@@ -22,7 +22,7 @@ export default function Dashboard() {
           <CardContent className="p-6 flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground mb-1">Currently Issued</p>
-              <h3 className="text-3xl font-bold" data-testid="text-currently-issued">1,842</h3>
+              <h3 className="text-3xl font-bold" data-testid="text-currently-issued">0</h3>
             </div>
             <div className="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center">
               <Shield className="w-6 h-6 text-blue-500" />
@@ -34,7 +34,7 @@ export default function Dashboard() {
           <CardContent className="p-6 flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground mb-1">Active Personnel</p>
-              <h3 className="text-3xl font-bold" data-testid="text-active-personnel">314</h3>
+              <h3 className="text-3xl font-bold" data-testid="text-active-personnel">0</h3>
             </div>
             <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center">
               <Users className="w-6 h-6 text-green-500" />
@@ -46,7 +46,7 @@ export default function Dashboard() {
           <CardContent className="p-6 flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground mb-1">Recent Activity</p>
-              <h3 className="text-3xl font-bold" data-testid="text-recent-activity">28</h3>
+              <h3 className="text-3xl font-bold" data-testid="text-recent-activity">0</h3>
               <p className="text-xs text-muted-foreground mt-1">Transactions today</p>
             </div>
             <div className="w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center">
@@ -67,28 +67,12 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent className="p-0">
             <div className="divide-y">
-              {[
-                { type: "Ballistic Vest", id: "BV-8842", assignedTo: "Ofc. Smith (Badge 142)", expires: "Expired 2 days ago", status: "expired" },
-                { type: "OC Spray", id: "OC-1029", assignedTo: "Sgt. Davis (Badge 88)", expires: "Expiring in 5 days", status: "critical" },
-                { type: "Ballistic Vest", id: "BV-7731", assignedTo: "Ofc. Jones (Badge 201)", expires: "Expiring in 12 days", status: "warning" },
-                { type: "OC Spray", id: "OC-4021", assignedTo: "Storage A", expires: "Expiring in 14 days", status: "warning" },
-              ].map((alert, i) => (
-                <div key={i} className="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors" data-testid={`alert-item-${i}`}>
-                  <div className="flex items-center">
-                    <div className={`w-2 h-2 rounded-full mr-3 ${
-                      alert.status === 'expired' ? 'bg-destructive' : 
-                      alert.status === 'critical' ? 'bg-orange-500' : 'bg-yellow-500'
-                    }`} />
-                    <div>
-                      <p className="text-sm font-medium">{alert.type} <span className="font-mono text-muted-foreground ml-1">{alert.id}</span></p>
-                      <p className="text-xs text-muted-foreground mt-0.5">Assigned to: {alert.assignedTo}</p>
-                    </div>
-                  </div>
-                  <Badge variant={alert.status === 'expired' ? 'destructive' : 'outline'} className={alert.status !== 'expired' ? 'border-orange-500 text-orange-600' : ''}>
-                    {alert.expires}
-                  </Badge>
-                </div>
-              ))}
+              {/* Empty state for alerts */}
+              <div className="p-8 text-center text-muted-foreground flex flex-col items-center justify-center">
+                <AlertCircle className="w-12 h-12 mb-3 text-muted" />
+                <p>No critical alerts.</p>
+                <p className="text-xs mt-1">Items nearing expiration will appear here.</p>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -103,26 +87,12 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent className="p-0">
             <div className="divide-y">
-              {[
-                { action: "Issue", item: "Glock 17 Gen 5", serial: "GLK9921", person: "Ofc. Miller", time: "10 mins ago" },
-                { action: "Return", item: "Duty Belt", serial: "-", person: "Sgt. Davis", time: "1 hour ago" },
-                { action: "Issue", item: "Radio", serial: "RAD-204", person: "Ofc. Wilson", time: "2 hours ago" },
-                { action: "Return", item: "TASER 7", serial: "XX0991", person: "Det. Brown", time: "3 hours ago" },
-                { action: "Issue", item: "Sworn Duty Uniform (L)", serial: "-", person: "Ofc. Miller", time: "3 hours ago" },
-              ].map((tx, i) => (
-                <div key={i} className="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors" data-testid={`tx-item-${i}`}>
-                  <div className="flex items-center">
-                    <Badge variant="outline" className={`mr-3 ${tx.action === 'Issue' ? 'bg-blue-500/10 text-blue-600 border-blue-200' : 'bg-green-500/10 text-green-600 border-green-200'}`}>
-                      {tx.action}
-                    </Badge>
-                    <div>
-                      <p className="text-sm font-medium">{tx.item} {tx.serial !== '-' && <span className="font-mono text-muted-foreground ml-1 text-xs">{tx.serial}</span>}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">{tx.person}</p>
-                    </div>
-                  </div>
-                  <span className="text-xs text-muted-foreground">{tx.time}</span>
-                </div>
-              ))}
+              {/* Empty state for recent transactions */}
+              <div className="p-8 text-center text-muted-foreground flex flex-col items-center justify-center">
+                <Clock className="w-12 h-12 mb-3 text-muted" />
+                <p>No transactions yet.</p>
+                <p className="text-xs mt-1">Issue or return items to see activity here.</p>
+              </div>
             </div>
           </CardContent>
         </Card>

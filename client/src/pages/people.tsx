@@ -6,13 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Search, UserPlus, MoreHorizontal, Upload } from "lucide-react";
 import { ImportPersonnelModal } from "@/components/import-personnel-modal";
 
-const mockPeople = [
-  { id: 1, name: "Miller, James", badge: "142", role: "Sworn", unit: "Patrol", status: "Active", itemsCount: 14 },
-  { id: 2, name: "Davis, Sarah", badge: "88", role: "Sworn", unit: "CID", status: "Active", itemsCount: 18 },
-  { id: 3, name: "Smith, Robert", badge: "201", role: "Sworn", unit: "Rifle Team", status: "Active", itemsCount: 22 },
-  { id: 4, name: "Johnson, Michael", badge: "P-44", role: "PCO", unit: "Communications", status: "Active", itemsCount: 3 },
-  { id: 5, name: "Williams, Emily", badge: "305", role: "Sworn", unit: "Bike Unit", status: "Active", itemsCount: 16 },
-  { id: 6, name: "Brown, David", badge: "19", role: "Sworn", unit: "Honor Guard", status: "Inactive", itemsCount: 0 },
+const mockPeople: any[] = [
 ];
 
 export default function People() {
@@ -62,31 +56,42 @@ export default function People() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {mockPeople.map((person) => (
-                <TableRow key={person.id} data-testid={`row-person-${person.id}`}>
-                  <TableCell className="font-medium">{person.name}</TableCell>
-                  <TableCell className="font-mono text-sm">{person.badge}</TableCell>
-                  <TableCell>{person.role}</TableCell>
-                  <TableCell>
-                    {person.unit !== "Patrol" && person.unit !== "Communications" ? (
-                      <Badge variant="outline" className="bg-primary/5">{person.unit}</Badge>
-                    ) : (
-                      person.unit
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={person.status === 'Active' ? 'default' : 'secondary'} className={person.status === 'Active' ? 'bg-green-500 hover:bg-green-600' : ''}>
-                      {person.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right font-medium">{person.itemsCount}</TableCell>
-                  <TableCell>
-                    <Button variant="ghost" size="icon">
-                      <MoreHorizontal className="w-4 h-4" />
-                    </Button>
+              {mockPeople.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
+                    <div className="flex flex-col items-center justify-center">
+                      <p>No personnel records found</p>
+                      <p className="text-xs mt-1">Use the Import button to add personnel</p>
+                    </div>
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                mockPeople.map((person) => (
+                  <TableRow key={person.id} data-testid={`row-person-${person.id}`}>
+                    <TableCell className="font-medium">{person.name}</TableCell>
+                    <TableCell className="font-mono text-sm">{person.badge}</TableCell>
+                    <TableCell>{person.role}</TableCell>
+                    <TableCell>
+                      {person.unit !== "Patrol" && person.unit !== "Communications" ? (
+                        <Badge variant="outline" className="bg-primary/5">{person.unit}</Badge>
+                      ) : (
+                        person.unit
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={person.status === 'Active' ? 'default' : 'secondary'} className={person.status === 'Active' ? 'bg-green-500 hover:bg-green-600' : ''}>
+                        {person.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right font-medium">{person.itemsCount}</TableCell>
+                    <TableCell>
+                      <Button variant="ghost" size="icon">
+                        <MoreHorizontal className="w-4 h-4" />
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>

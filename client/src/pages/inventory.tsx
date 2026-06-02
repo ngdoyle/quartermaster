@@ -8,14 +8,7 @@ import { Search, Plus, Filter, MoreHorizontal, Upload } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ImportInventoryModal } from "@/components/import-inventory-modal";
 
-const mockInventory = [
-  { id: 1, category: "Firearms", subcategory: "Handgun", item: "Glock 17 Gen 5", serial: "GLK9921", status: "Issued", location: "Ofc. Miller", condition: "Good" },
-  { id: 2, category: "Uniforms", subcategory: "Sworn Duty Uniform", item: "Class A Shirt", size: "L", status: "In Storage", location: "Storage A", condition: "New" },
-  { id: 3, category: "Less-Lethal", subcategory: "TASER", item: "TASER 7", serial: "XX0991", status: "In Storage", location: "Storage B", condition: "Fair" },
-  { id: 4, category: "Duty Gear", subcategory: "Sworn Duty Gear", item: "Duty Belt", size: "34", status: "Issued", location: "Sgt. Davis", condition: "Good" },
-  { id: 5, category: "Ballistic Vests", subcategory: "Concealable", item: "Safariland Level IIIA", serial: "BV-8842", status: "Issued", location: "Ofc. Smith", condition: "Good" },
-  { id: 6, category: "OC Spray", subcategory: "MK-3", item: "Defense Technology", serial: "OC-1029", status: "Issued", location: "Sgt. Davis", condition: "New" },
-  { id: 7, category: "Firearms", subcategory: "Rifle", item: "Colt AR-15", serial: "AR44210", status: "In Storage", location: "Storage C (Armory)", condition: "Excellent" },
+const mockInventory: any[] = [
 ];
 
 export default function Inventory() {
@@ -98,30 +91,41 @@ export default function Inventory() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {mockInventory.map((item) => (
-                <TableRow key={item.id} data-testid={`row-inventory-${item.id}`}>
-                  <TableCell className="font-medium">{item.item}</TableCell>
-                  <TableCell>
-                    <div className="flex flex-col">
-                      <span>{item.category}</span>
-                      <span className="text-xs text-muted-foreground">{item.subcategory}</span>
+              {mockInventory.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
+                    <div className="flex flex-col items-center justify-center">
+                      <p>No inventory items found</p>
+                      <p className="text-xs mt-1">Use the Import button to add items</p>
                     </div>
                   </TableCell>
-                  <TableCell className="font-mono text-sm">{item.serial || item.size || "-"}</TableCell>
-                  <TableCell>
-                    <Badge variant={item.status === 'Issued' ? 'default' : 'secondary'} className={item.status === 'Issued' ? 'bg-blue-500 hover:bg-blue-600' : ''}>
-                      {item.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{item.location}</TableCell>
-                  <TableCell>{item.condition}</TableCell>
-                  <TableCell>
-                    <Button variant="ghost" size="icon">
-                      <MoreHorizontal className="w-4 h-4" />
-                    </Button>
-                  </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                mockInventory.map((item) => (
+                  <TableRow key={item.id} data-testid={`row-inventory-${item.id}`}>
+                    <TableCell className="font-medium">{item.item}</TableCell>
+                    <TableCell>
+                      <div className="flex flex-col">
+                        <span>{item.category}</span>
+                        <span className="text-xs text-muted-foreground">{item.subcategory}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="font-mono text-sm">{item.serial || item.size || "-"}</TableCell>
+                    <TableCell>
+                      <Badge variant={item.status === 'Issued' ? 'default' : 'secondary'} className={item.status === 'Issued' ? 'bg-blue-500 hover:bg-blue-600' : ''}>
+                        {item.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>{item.location}</TableCell>
+                    <TableCell>{item.condition}</TableCell>
+                    <TableCell>
+                      <Button variant="ghost" size="icon">
+                        <MoreHorizontal className="w-4 h-4" />
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>
