@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Search, Plus, Filter, MoreHorizontal, Upload } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ImportInventoryModal } from "@/components/import-inventory-modal";
+import { AddInventoryModal } from "@/components/add-inventory-modal";
 
 const mockInventory: any[] = [
 ];
@@ -28,10 +29,12 @@ export default function Inventory() {
               Import
             </Button>
           </ImportInventoryModal>
-          <Button data-testid="button-add-item">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Item
-          </Button>
+          <AddInventoryModal>
+            <Button data-testid="button-add-item">
+              <Plus className="w-4 h-4 mr-2" />
+              Add Item
+            </Button>
+          </AddInventoryModal>
         </div>
       </div>
 

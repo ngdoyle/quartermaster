@@ -3,12 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { ShieldAlert, Users, Settings2, Plus } from "lucide-react";
+import { AddUserModal } from "@/components/add-user-modal";
 
-const mockUsers = [
-  { id: 1, name: "Admin User", username: "admin", role: "Admin", status: "Active" },
-  { id: 2, name: "Quartermaster Primary", username: "qm_main", role: "Quartermaster", status: "Active" },
-  { id: 3, name: "Cmdr. Johnson", username: "cmd_johnson", role: "Read-only/Command", status: "Active" },
-];
+const mockUsers: any[] = [];
 
 export default function Admin() {
   return (
@@ -31,10 +28,12 @@ export default function Admin() {
                 </CardTitle>
                 <CardDescription>Manage application access and roles.</CardDescription>
               </div>
-              <Button size="sm" data-testid="button-add-user">
-                <Plus className="w-4 h-4 mr-2" />
-                Add User
-              </Button>
+              <AddUserModal>
+                <Button size="sm" data-testid="button-add-user">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add User
+                </Button>
+              </AddUserModal>
             </CardHeader>
             <CardContent className="p-0">
               <Table>
@@ -47,21 +46,32 @@ export default function Admin() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {mockUsers.map((user) => (
-                    <TableRow key={user.id} data-testid={`row-admin-user-${user.id}`}>
-                      <TableCell className="font-medium">{user.name}</TableCell>
-                      <TableCell className="font-mono text-xs">{user.username}</TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className={
-                          user.role === 'Admin' ? 'border-destructive text-destructive' : 
-                          user.role === 'Quartermaster' ? 'border-primary text-primary' : 'border-muted-foreground text-muted-foreground'
-                        }>
-                          {user.role}
-                        </Badge>
+                  {mockUsers.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={4} className="h-32 text-center text-muted-foreground">
+                        <div className="flex flex-col items-center justify-center">
+                          <p>No system users found</p>
+                          <p className="text-xs mt-1">Use the Add User button to create accounts</p>
+                        </div>
                       </TableCell>
-                      <TableCell>{user.status}</TableCell>
                     </TableRow>
-                  ))}
+                  ) : (
+                    mockUsers.map((user) => (
+                      <TableRow key={user.id} data-testid={`row-admin-user-${user.id}`}>
+                        <TableCell className="font-medium">{user.name}</TableCell>
+                        <TableCell className="font-mono text-xs">{user.username}</TableCell>
+                        <TableCell>
+                          <Badge variant="outline" className={
+                            user.role === 'Admin' ? 'border-destructive text-destructive' : 
+                            user.role === 'Quartermaster' ? 'border-primary text-primary' : 'border-muted-foreground text-muted-foreground'
+                          }>
+                            {user.role}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>{user.status}</TableCell>
+                      </TableRow>
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </CardContent>

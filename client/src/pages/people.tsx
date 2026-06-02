@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Search, UserPlus, MoreHorizontal, Upload } from "lucide-react";
 import { ImportPersonnelModal } from "@/components/import-personnel-modal";
+import { AddPersonnelModal } from "@/components/add-personnel-modal";
 
 const mockPeople: any[] = [
 ];
@@ -24,10 +25,12 @@ export default function People() {
               Import
             </Button>
           </ImportPersonnelModal>
-          <Button data-testid="button-add-person">
-            <UserPlus className="w-4 h-4 mr-2" />
-            Add Personnel
-          </Button>
+          <AddPersonnelModal>
+            <Button data-testid="button-add-person">
+              <UserPlus className="w-4 h-4 mr-2" />
+              Add Personnel
+            </Button>
+          </AddPersonnelModal>
         </div>
       </div>
 
