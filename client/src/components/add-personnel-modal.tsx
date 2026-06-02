@@ -4,16 +4,39 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { ChevronDown, X } from "lucide-react";
+
+const SPECIALTY_UNITS = [
+  "Patrol/Operations", "Training Division", "Training Instructor", "CSD", "CID", 
+  "Special Operations", "BSD", "Communications", "Admin", "K9", "Rifle Team", 
+  "Bicycle Team", "Traffic Team", "Drone Team", "Honor Guard", "Field Training Officer", 
+  "Co-Responder Team"
+];
 
 export function AddPersonnelModal({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [selectedUnits, setSelectedUnits] = useState<string[]>([]);
 
   const handleSave = () => {
     toast.success("Personnel added successfully", {
       description: "The new personnel record has been created."
     });
     setOpen(false);
+    setSelectedUnits([]); // Reset on save
+  };
+
+  const toggleUnit = (unit: string) => {
+    setSelectedUnits(prev => 
+      prev.includes(unit) ? prev.filter(u => u !== unit) : [...prev, unit]
+    );
+  };
+
+  const removeUnit = (unit: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedUnits(prev => prev.filter(u => u !== unit));
   };
 
   return (
@@ -100,24 +123,52 @@ export function AddPersonnelModal({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="unit">Specialty Unit / Assignment</Label>
-              <Input id="unit" placeholder="e.g. Patrol, K-9, Traffic" />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="status">Status <span className="text-destructive">*</span></Label>
-              <Select defaultValue="active">
-                <SelectTrigger id="status">
-                  <SelectValue placeholder="Select status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="inactive">Inactive</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+          <div className="space-y-3">
+            <Label>Specialty Unit / Assignment</Label>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <div className="flex min-h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background cursor-pointer">
+                  <div className="flex flex-wrap gap-1">
+                    {selectedUnits.length === 0 && <span className="text-muted-foreground">Select units...</span>}
+                    {selectedUnits.map(unit => (
+                      <Badge key={unit} variant="secondary" className="mr-1 mb-1">
+                        {unit}
+                        <X 
+                          className="w-3 h-3 ml-1 cursor-pointer hover:text-destructive" 
+                          onClick={(e) => removeUnit(unit, e)}
+                        />
+                      </Badge>
+                    ))}
+                  </div>
+                  <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
+                </div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-[450px] max-h-[300px] overflow-y-auto">
+                {SPECIALTY_UNITS.map(unit => (
+                  <DropdownMenuCheckboxItem 
+                    key={unit} 
+                    checked={selectedUnits.includes(unit)}
+                    onCheckedChange={() => toggleUnit(unit)}
+                    onSelect={(e) => e.preventDefault()}
+                  >
+                    {unit}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          <div className="space-y-2 pt-2">
+            <Label htmlFor="status">Status <span className="text-destructive">*</span></Label>
+            <Select defaultValue="active">
+              <SelectTrigger id="status">
+                <SelectValue placeholder="Select status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="active">Active</SelectItem>
+                <SelectItem value="inactive">Inactive</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
 
