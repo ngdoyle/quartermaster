@@ -124,17 +124,17 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="make">Make</Label>
+                  <Label htmlFor="make">Make <span className="text-destructive">*</span></Label>
                   <Input id="make" placeholder="e.g. Glock" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="model">Model</Label>
+                  <Label htmlFor="model">Model <span className="text-destructive">*</span></Label>
                   <Input id="model" placeholder="e.g. 17 Gen 5" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="caliber">Caliber</Label>
+                  <Label htmlFor="caliber">Caliber <span className="text-destructive">*</span></Label>
                   <Input id="caliber" placeholder="e.g. 9mm" />
                 </div>
                 <div className="space-y-2">
@@ -143,7 +143,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="last_inspection">Last Inspection Date</Label>
+                <Label htmlFor="last_inspection">Last Inspection Date <span className="text-destructive">*</span></Label>
                 <Input id="last_inspection" type="date" />
               </div>
             </div>
@@ -153,23 +153,23 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="brand">Brand</Label>
+                  <Label htmlFor="brand">Brand <span className="text-destructive">*</span></Label>
                   <Input id="brand" placeholder="e.g. 5.11, Blauer" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="color">Color</Label>
+                  <Label htmlFor="color">Color <span className="text-destructive">*</span></Label>
                   <Input id="color" placeholder="e.g. Navy, Black" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="size">Size</Label>
+                  <Label htmlFor="size">Size <span className="text-destructive">*</span></Label>
                   <Input id="size" placeholder="e.g. L, 34R" />
                 </div>
                 <div className="space-y-2">
                   {subcategory === "accessories" ? (
                     <>
-                      <Label htmlFor="clothing_type">Accessory Type</Label>
+                      <Label htmlFor="clothing_type">Accessory Type <span className="text-destructive">*</span></Label>
                       <Select>
                         <SelectTrigger id="clothing_type">
                           <SelectValue placeholder="Select type" />
@@ -189,7 +189,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
                     </>
                   ) : (
                     <>
-                      <Label htmlFor="clothing_type">Clothing Type</Label>
+                      <Label htmlFor="clothing_type">Clothing Type <span className="text-destructive">*</span></Label>
                       <Select>
                         <SelectTrigger id="clothing_type">
                           <SelectValue placeholder="Select type" />
@@ -226,7 +226,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
           {category !== "firearms" && category !== "uniforms" && (
              <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="serial">Serial Number (if applicable)</Label>
+                <Label htmlFor="serial">Serial Number (if applicable) <span className="text-destructive">*</span></Label>
                 <Input id="serial" placeholder="Leave blank if none" />
               </div>
              </div>
