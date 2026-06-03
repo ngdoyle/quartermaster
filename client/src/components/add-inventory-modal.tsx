@@ -10,6 +10,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<string>("");
   const [subcategory, setSubcategory] = useState<string>("");
+  const [hasBallistics, setHasBallistics] = useState<string>("");
 
   const handleSave = () => {
     toast.success("Inventory item added successfully", {
@@ -81,6 +82,11 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
                       <SelectItem value="baton">Baton</SelectItem>
                       <SelectItem value="taser">TASER</SelectItem>
                       <SelectItem value="taser_cartridge">TASER Cartridges</SelectItem>
+                    </>
+                  ) : category === "ballistic_vests" ? (
+                    <>
+                      <SelectItem value="inner_carrier">Inner Carrier</SelectItem>
+                      <SelectItem value="outer_carrier">Outer Carrier</SelectItem>
                     </>
                   ) : (
                     <SelectItem value="general">General / Default</SelectItem>
@@ -366,7 +372,42 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {category !== "firearms" && category !== "uniforms" && category !== "duty_gear" && category !== "less_lethal" && (
+          {category === "ballistic_vests" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="vest_brand">Brand <span className="text-destructive">*</span></Label>
+                  <Input id="vest_brand" placeholder="e.g. Point Blank" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="vest_ballistics">Ballistics <span className="text-destructive">*</span></Label>
+                  <Select onValueChange={setHasBallistics}>
+                    <SelectTrigger id="vest_ballistics">
+                      <SelectValue placeholder="Select Yes/No" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="yes">Yes</SelectItem>
+                      <SelectItem value="no">No</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              {hasBallistics === "yes" && (
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="front_panel_serial">Front Panel Serial Number <span className="text-destructive">*</span></Label>
+                    <Input id="front_panel_serial" placeholder="Enter front serial" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="back_panel_serial">Back Panel Serial Number <span className="text-destructive">*</span></Label>
+                    <Input id="back_panel_serial" placeholder="Enter back serial" />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {category !== "firearms" && category !== "uniforms" && category !== "duty_gear" && category !== "less_lethal" && category !== "ballistic_vests" && (
              <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="serial">Serial Number (if applicable) <span className="text-destructive">*</span></Label>
