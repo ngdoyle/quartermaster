@@ -421,6 +421,16 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
+                  <Label htmlFor="ammo_brand">Brand <span className="text-destructive">*</span></Label>
+                  <Input id="ammo_brand" placeholder="e.g. Federal, Winchester" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ammo_model">Model <span className="text-destructive">*</span></Label>
+                  <Input id="ammo_model" placeholder="e.g. HST, Ranger" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
                   <Label htmlFor="ammo_caliber">Caliber <span className="text-destructive">*</span></Label>
                   <Select>
                     <SelectTrigger id="ammo_caliber">
