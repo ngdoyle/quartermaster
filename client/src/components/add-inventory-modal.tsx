@@ -253,7 +253,120 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {category !== "firearms" && category !== "uniforms" && category !== "duty_gear" && (
+          {category === "less_lethal" && subcategory === "oc_spray" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ll_brand">Brand <span className="text-destructive">*</span></Label>
+                  <Input id="ll_brand" placeholder="e.g. Defense Technology" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ll_model">Model <span className="text-destructive">*</span></Label>
+                  <Input id="ll_model" placeholder="e.g. MK-4" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ll_type">Type <span className="text-destructive">*</span></Label>
+                  <Select>
+                    <SelectTrigger id="ll_type">
+                      <SelectValue placeholder="Select type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="stream">Stream</SelectItem>
+                      <SelectItem value="foam">Foam</SelectItem>
+                      <SelectItem value="gel">Gel</SelectItem>
+                      <SelectItem value="gas">Gas</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ll_expiration">Expiration Date <span className="text-destructive">*</span></Label>
+                  <Input id="ll_expiration" type="date" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category === "less_lethal" && subcategory === "baton" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ll_brand">Brand <span className="text-destructive">*</span></Label>
+                  <Input id="ll_brand" placeholder="e.g. ASP" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ll_model">Model <span className="text-destructive">*</span></Label>
+                  <Input id="ll_model" placeholder="e.g. Friction Loc" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category === "less_lethal" && subcategory === "taser" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ll_brand">Brand <span className="text-destructive">*</span></Label>
+                  <Input id="ll_brand" placeholder="e.g. Axon" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ll_model">Model <span className="text-destructive">*</span></Label>
+                  <Input id="ll_model" placeholder="e.g. TASER 7" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="ll_serial">Serial Number <span className="text-destructive">*</span></Label>
+                <Input id="ll_serial" placeholder="Enter exact serial" />
+              </div>
+            </div>
+          )}
+
+          {category === "less_lethal" && subcategory === "taser_cartridge" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ll_brand">Brand <span className="text-destructive">*</span></Label>
+                  <Input id="ll_brand" placeholder="e.g. Axon" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ll_type">Type <span className="text-destructive">*</span></Label>
+                  <Select>
+                    <SelectTrigger id="ll_type">
+                      <SelectValue placeholder="Select type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="3_degree">3 degree</SelectItem>
+                      <SelectItem value="12_degree">12 degree</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ll_distance">Distance <span className="text-destructive">*</span></Label>
+                  <Select>
+                    <SelectTrigger id="ll_distance">
+                      <SelectValue placeholder="Select distance" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="25_feet">25 feet</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ll_serial">Serial Number <span className="text-destructive">*</span></Label>
+                  <Input id="ll_serial" placeholder="Enter exact serial" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="ll_expiration">Expiration Date <span className="text-destructive">*</span></Label>
+                <Input id="ll_expiration" type="date" />
+              </div>
+            </div>
+          )}
+
+          {category !== "firearms" && category !== "uniforms" && category !== "duty_gear" && category !== "less_lethal" && (
              <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="serial">Serial Number (if applicable) <span className="text-destructive">*</span></Label>
