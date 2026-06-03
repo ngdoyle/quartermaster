@@ -221,7 +221,32 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {category !== "firearms" && category !== "uniforms" && (
+          {category === "duty_gear" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="gear_brand">Brand <span className="text-destructive">*</span></Label>
+                  <Input id="gear_brand" placeholder="e.g. Bianchi, Safariland" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="gear_color">Color <span className="text-destructive">*</span></Label>
+                  <Input id="gear_color" placeholder="e.g. Black" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="gear_style">Style <span className="text-destructive">*</span></Label>
+                  <Input id="gear_style" placeholder="e.g. Basketweave, Nylon" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="gear_size">Size <span className="text-destructive">*</span></Label>
+                  <Input id="gear_size" placeholder="e.g. 34, L" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category !== "firearms" && category !== "uniforms" && category !== "duty_gear" && (
              <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="serial">Serial Number (if applicable) <span className="text-destructive">*</span></Label>
