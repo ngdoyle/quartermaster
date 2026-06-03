@@ -42,6 +42,7 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="firearms">Firearms</SelectItem>
+                  <SelectItem value="ammunition">Ammunition</SelectItem>
                   <SelectItem value="uniforms">Uniforms</SelectItem>
                   <SelectItem value="duty_gear">Duty Gear</SelectItem>
                   <SelectItem value="less_lethal">Less-Lethal</SelectItem>
@@ -75,6 +76,15 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
                       <SelectItem value="40mm_ll">40mm Grenade Launcher (Less Lethal)</SelectItem>
                       <SelectItem value="simunitions">Simunitions</SelectItem>
                       <SelectItem value="sniper_rifle">Sniper Rifle</SelectItem>
+                    </>
+                  ) : category === "ammunition" ? (
+                    <>
+                      <SelectItem value="handgun_ammo">Handgun</SelectItem>
+                      <SelectItem value="rifle_ammo">Rifle</SelectItem>
+                      <SelectItem value="shotgun_ammo">Shotgun</SelectItem>
+                      <SelectItem value="40mm_ammo">40mm Grenade Launcher (Less Lethal)</SelectItem>
+                      <SelectItem value="simunitions_ammo">Simunitions</SelectItem>
+                      <SelectItem value="sniper_rifle_ammo">Sniper Rifle</SelectItem>
                     </>
                   ) : category === "less_lethal" ? (
                     <>
@@ -407,7 +417,97 @@ export function AddInventoryModal({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {category !== "firearms" && category !== "uniforms" && category !== "duty_gear" && category !== "less_lethal" && category !== "ballistic_vests" && (
+          {category === "ammunition" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ammo_caliber">Caliber <span className="text-destructive">*</span></Label>
+                  <Select>
+                    <SelectTrigger id="ammo_caliber">
+                      <SelectValue placeholder="Select caliber" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {subcategory === "handgun_ammo" && (
+                        <SelectItem value="9mm">9mm</SelectItem>
+                      )}
+                      {(subcategory === "rifle_ammo" || subcategory === "simunitions_ammo" || subcategory === "sniper_rifle_ammo") && (
+                        <>
+                          <SelectItem value=".223">.223</SelectItem>
+                          {subcategory === "rifle_ammo" && <SelectItem value="5.56">5.56</SelectItem>}
+                        </>
+                      )}
+                      {subcategory === "simunitions_ammo" && (
+                        <>
+                          <SelectItem value="9mm">9mm</SelectItem>
+                          <SelectItem value=".38">.38</SelectItem>
+                        </>
+                      )}
+                      {subcategory === "shotgun_ammo" && (
+                        <SelectItem value="12ga">12ga</SelectItem>
+                      )}
+                      {subcategory === "40mm_ammo" && (
+                        <SelectItem value="40mm">40mm</SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ammo_type">Type <span className="text-destructive">*</span></Label>
+                  <Select>
+                    <SelectTrigger id="ammo_type">
+                      <SelectValue placeholder="Select type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {(subcategory === "handgun_ammo" || subcategory === "rifle_ammo" || subcategory === "sniper_rifle_ammo") && (
+                        <>
+                          <SelectItem value="practice">Practice</SelectItem>
+                          <SelectItem value="frangible">Frangible</SelectItem>
+                          <SelectItem value="duty">Duty</SelectItem>
+                        </>
+                      )}
+                      {subcategory === "shotgun_ammo" && (
+                        <>
+                          <SelectItem value="drag_stabilized">Drag Stabilized Bean Bag (Less Lethal)</SelectItem>
+                          <SelectItem value="breaching">Breaching (Lethal)</SelectItem>
+                        </>
+                      )}
+                      {subcategory === "40mm_ammo" && (
+                        <>
+                          <SelectItem value="direct_impact">Direct Impact Marking (Less Lethal)</SelectItem>
+                          <SelectItem value="exact_impact">Exact Impact Marking (Less Lethal)</SelectItem>
+                          <SelectItem value="oc_direct">OC Direct Impact Marking (Less Lethal)</SelectItem>
+                        </>
+                      )}
+                      {subcategory === "simunitions_ammo" && (
+                        <>
+                          <SelectItem value="marking">Marking</SelectItem>
+                          <SelectItem value="non_marking">Non-Marking</SelectItem>
+                          <SelectItem value="loud_blank">Loud Blank</SelectItem>
+                          <SelectItem value="quiet_blank">Quiet Blank</SelectItem>
+                          <SelectItem value="primer">Primer</SelectItem>
+                        </>
+                      )}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-4">
+                {(subcategory === "handgun_ammo" || subcategory === "rifle_ammo" || subcategory === "sniper_rifle_ammo") && (
+                  <div className="space-y-2">
+                    <Label htmlFor="ammo_grain">Grain Weight <span className="text-destructive">*</span></Label>
+                    <Input id="ammo_grain" type="number" placeholder="e.g. 115" />
+                  </div>
+                )}
+                <div className="space-y-2">
+                  <Label htmlFor="ammo_quantity">Quantity <span className="text-destructive">*</span></Label>
+                  <Input id="ammo_quantity" type="number" placeholder="Enter amount" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {category !== "firearms" && category !== "uniforms" && category !== "duty_gear" && category !== "less_lethal" && category !== "ballistic_vests" && category !== "ammunition" && (
              <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="serial">Serial Number (if applicable) <span className="text-destructive">*</span></Label>
